@@ -11,9 +11,6 @@
   </a>
 </p>
 
-<div align="center">
-<sub>⭐ If WaveFreqAnchor helps your research or product, please consider giving the repo a star ⭐</sub>
-</div>
 
 ### Code will be released soon.
 
