@@ -1,6 +1,6 @@
-<div align="center">
+<!-- <div align="center"> -->
 
-## [AAAI 2027] WaveFreqAnchor: Wave-Structural Anchoring and Frequency Correction Diffusion for Training-Free Face Restoration
+# [AAAI 2027] WaveFreqAnchor: Wave-Structural Anchoring and Frequency Correction Diffusion for Training-Free Face Restoration
 
 <p>
   <a href="">
