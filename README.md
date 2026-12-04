@@ -1,6 +1,6 @@
 <div align="center">
 
-# [AAAI 2027] WaveFreqAnchor: Wave-Structural Anchoring and Frequency Correction Diffusion for Training-Free Face Restoration
+## [AAAI 2027] WaveFreqAnchor: Wave-Structural Anchoring and Frequency Correction Diffusion for Training-Free Face Restoration
 
 <p>
   <a href="">
@@ -15,9 +15,9 @@
 <sub>⭐ If WaveFreqAnchor helps your research or product, please consider giving the repo a star ⭐</sub>
 </div>
 
-# Code will be released soon.
+### Code will be released soon.
 
-# Citation
+### Citation
 If this work is helpful for your research, please consider citing the following BibTeX entry.
 
     @inproceedings{du2027wavefreqanchor,
