@@ -37,8 +37,6 @@ except ImportError:
 
 
 
-
-# Image loading utilities.
 def load_image_np(source):
     img = Image.open(source).convert('RGB') if isinstance(source, str) else source
     return np.array(img)
@@ -151,7 +149,6 @@ def main():
         matched_count = sum(cfg in eval_registry[img_name] for img_name in img_names)
         print(f"{cfg}: {matched_count} matched results")
 
-    # Load evaluation models.
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
     print("Loading LPIPS with a VGG backbone.")
@@ -175,7 +172,6 @@ def main():
     for gt_path in tqdm(gt_paths, desc="Evaluating"):
         img_name = os.path.basename(gt_path).split('.')[0]
 
-        # Construct the bicubic input using the evaluation degradation.
         img_gt_pil = Image.open(gt_path).convert('RGB')
         lr_size = 256 // args.scale
         hr_tensor_tmp = transforms.ToTensor()(img_gt_pil).unsqueeze(0)
@@ -190,7 +186,6 @@ def main():
 
         valid_count += 1
 
-        # Prepare inputs for pixel, perceptual, identity, and landmark metrics.
         img_gt_np = load_image_np(gt_path)
         img_bic_np = load_image_np(bicubic_source)
         img_gt_t = load_image_tensor(gt_path)
@@ -199,12 +194,10 @@ def main():
         img_bic_face = load_image_tensor(bicubic_source, is_facenet=True)
 
 
-        # Detect landmarks in the ground-truth image.
         gt_preds = fa.get_landmarks(img_gt_np)
         gt_pts = gt_preds[0] if gt_preds is not None else None
 
         with torch.no_grad():
-            # Evaluate the bicubic input.
             psnr_b = compare_psnr(img_gt_np, img_bic_np, data_range=255)
             ssim_b = compare_ssim(img_gt_np, img_bic_np, channel_axis=2, data_range=255)
             lpips_b = loss_fn_vgg(img_bic_t, img_gt_t).item()
@@ -227,7 +220,6 @@ def main():
 
             detailed_records.append([img_name, 'Bicubic_Base'] + b_vals)
 
-            # Evaluate each restoration configuration.
             for cfg in configs:
                 ours_path = eval_registry[img_name].get(cfg)
                 if not ours_path or not os.path.exists(ours_path):
@@ -295,7 +287,6 @@ def main():
         for res in final_results:
             writer.writerow([res['Config'], res['PSNR'], res['SSIM'], res['LPIPS'], res['ID'], res['LMD']])
 
-    # Sort configurations by LPIPS for console reporting.
     final_results = sorted(final_results, key=lambda x: x['LPIPS'])
 
     print("\n" + "=" * 135)

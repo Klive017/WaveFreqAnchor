@@ -1,14 +1,10 @@
-"""Wavelet and wave-propagation operators used by WaveFreqAnchor."""
-
 import math
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 
 class MultiLevelHaarDWT(nn.Module):
-    """Multi-level Haar decomposition and exact inverse reconstruction."""
 
     def __init__(self, J=3):
         super().__init__()
@@ -59,7 +55,6 @@ class MultiLevelHaarDWT(nn.Module):
 
 
 class AnisotropicWavePropagation(nn.Module):
-    """Laplacian-initialized anisotropic damped wave propagation."""
 
     def __init__(self, dim, H=256, W=256, v_x=2.0, v_y=1.0):
         super().__init__()
@@ -70,7 +65,6 @@ class AnisotropicWavePropagation(nn.Module):
         self.register_buffer("v_x", torch.tensor(v_x))
         self.register_buffer("v_y", torch.tensor(v_y))
 
-        # Fixed wave propagation parameters.
         self.alpha = nn.Parameter(torch.tensor(0.1))
         self.t = nn.Parameter(torch.tensor(1.0))
 
@@ -93,7 +87,6 @@ class AnisotropicWavePropagation(nn.Module):
         )
 
     def forward(self, x):
-        # FFT-based propagation is evaluated in FP32 for numerical stability.
         with torch.amp.autocast("cuda", enabled=False):
             initial_state = x.float()
             initial_velocity = self.extract_initial_velocity(initial_state)

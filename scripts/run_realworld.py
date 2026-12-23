@@ -1,5 +1,3 @@
-"""Batch inference for the real-world face restoration benchmarks."""
-
 import argparse
 import subprocess
 import sys

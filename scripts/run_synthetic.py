@@ -1,5 +1,3 @@
-"""Batch inference for the synthetic CelebA-HQ evaluation."""
-
 import argparse
 import subprocess
 import sys

@@ -1,5 +1,3 @@
-"""Fixed scale profiles used by WaveFreqAnchor inference."""
-
 from dataclasses import dataclass
 
 
@@ -12,8 +10,6 @@ ROUTER_BLUR_SIGMA = [0.5, 0.5]
 
 @dataclass(frozen=True)
 class SamplingProfile:
-    """Scale-dependent settings shared by synthetic and real-world inference."""
-
     scale: int
     guidance_scale: float
     structure_weight: float
@@ -23,7 +19,6 @@ class SamplingProfile:
     wavelet_level: int
     mwfi_start: int
     mwfi_stop: int
-
 
 # The real-world router directly reuses the 8x or 16x profile below.
 SCALE_PROFILES = {
@@ -41,5 +36,4 @@ def get_scale_profile(scale: int) -> SamplingProfile:
 
 
 def select_real_world_scale(frequency_ratio: float) -> int:
-    """Select one of the shared scale profiles for an unknown degradation."""
     return 8 if frequency_ratio >= ROUTER_THRESHOLD else 16

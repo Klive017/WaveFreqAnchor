@@ -42,12 +42,9 @@ def parse_args() -> argparse.Namespace:
 
 def main():
     args = parse_args()
-
-    # Evaluation directory and device.
     img_dir = args.img_dir
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    # Exclude input and intermediate images from evaluation.
     if not os.path.isdir(img_dir):
         print(f"Result directory not found: {img_dir}")
         return
@@ -63,10 +60,8 @@ def main():
 
     print(f"Evaluating {len(img_list)} real-world restoration results.")
 
-    # Store per-image metric values.
     results_dict = {img_name: {"File_Name": img_name} for img_name in img_list}
 
-    # Evaluate one metric model at a time to limit memory usage.
     # No-reference perceptual metrics.
     metric_configs = {
         'niqe': 'NIQE (↓)',
@@ -79,10 +74,8 @@ def main():
     for metric_name, col_name in metric_configs.items():
         print(f"Loading metric: {metric_name}")
 
-        # Load the current metric model.
         metric_model = pyiqa.create_metric(metric_name, device=device)
 
-        # Evaluate all images with the current metric.
         for img_name in tqdm(img_list, desc=f"Evaluating {col_name}"):
             hr_path = os.path.join(img_dir, img_name)
             try:
@@ -115,11 +108,9 @@ def main():
         )
         print(f"{metric_name}: {valid_num}/{len(img_list)} valid results")
 
-    # Save per-image values and the dataset average.
     results = list(results_dict.values())
     df = pd.DataFrame(results)
 
-    # Preserve the metric column order.
     cols = ["File_Name"] + list(metric_configs.values())
     for c in cols:
         if c not in df.columns:

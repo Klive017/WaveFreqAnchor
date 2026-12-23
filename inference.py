@@ -1,10 +1,3 @@
-"""WaveFreqAnchor inference for synthetic face super-resolution and real-world restoration.
-
-The implementation follows the three inference-time components described in the
-paper: anchor-space wave-structural guidance (ASWG), multi-scale
-wavelet-Fourier injection (MWFI), and subband high-frequency enhancement (SHE).
-"""
-
 import argparse
 import os
 import random
