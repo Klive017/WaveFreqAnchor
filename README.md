@@ -78,24 +78,6 @@ python inference.py --img_path ./data/realworld/LFW/example.png --mode real
 
 The restored images will be saved in `./results/`.
 
-### Evaluation
-
-**Synthetic Face Super-Resolution**
-
-```bash
-python evaluation/evaluate_synthetic.py --gt_dir ./data/synthetic/HR --res_dir ./results/synthetic --scale 4
-```
-
-Set `--scale` to 4, 8 or 16 for different upscaling factors.
-
-**Real-World Face Restoration**
-
-```bash
-python evaluation/evaluate_realworld.py --img_dir ./results/realworld/LFW
-```
-
-Replace `LFW` with `Wider-Test` or `WebPhoto_cropped_faces` for other datasets.
-
 ### Acknowledgements
 
 Our work is based on [guided-diffusion](https://github.com/openai/guided-diffusion), [DPS](https://github.com/DPS2022/diffusion-posterior-sampling) and [WaveFormer](https://github.com/ZishanShu/WaveFormer). We thank the authors for their excellent work.
