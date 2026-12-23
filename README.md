@@ -1,8 +1,26 @@
 <!-- <div align="center"> -->
 
-# [AAAI 2027] WaveFreqAnchor: Wave-Structural Anchoring and Frequency Correction Diffusion for Training-Free Face Restoration
+<h1 align="center">
+  [AAAI 2027] WaveFreqAnchor: Wave-Structural Anchoring and Frequency Correction Diffusion for Training-Free Face Restoration
+</h1>
 
-<p>
+<p align="center">
+  <b>Zelin Du</b><sup>1</sup>,
+  <b>Wenjie Li</b><sup>2</sup>,
+  <b>Zhengxue Wang</b><sup>3</sup>,
+  <b>Juncheng Li</b><sup>4</sup>,
+  <b>Cailing Wang</b><sup>1</sup>,
+  <b>Guangwei Gao</b><sup>3†</sup>
+</p>
+
+<p align="center">
+  <sup>1</sup>Nanjing University of Posts and Telecommunications<br>
+  <sup>2</sup>Beijing University of Posts and Telecommunications<br>
+  <sup>3</sup>Nanjing University of Science and Technology<br>
+  <sup>4</sup>East China Normal University
+</p>
+
+<p align="center">
   <a href="">
     <img src="https://img.shields.io/badge/Project-Page-1f72ff?style=for-the-badge&logo=githubpages&logoColor=white" alt="Project Page">
   </a>
@@ -10,6 +28,31 @@
     <img src="https://img.shields.io/badge/arXiv-2605.12013-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv">
   </a>
 </p>
+
+⭐ If WaveFreqAnchor is helpful for your research, please consider starring this repository or citing our paper. Thanks! 🤗
+
+---
+
+### Method Overview
+
+<p align="center">
+  <img src="./assets/framework.png" width="100%" alt="Overview of WaveFreqAnchor">
+</p>
+
+### Visual Results
+
+#### Synthetic Face Super-Resolution
+
+<p align="center">
+  <img src="./assets/synthetic.png" width="100%" alt="Synthetic face super-resolution results">
+</p>
+
+#### Real-World Face Restoration
+
+<p align="center">
+  <img src="./assets/realworld.png" width="100%" alt="Real-world face restoration results">
+</p>
+
 
 ### Dependencies and Installation
 
